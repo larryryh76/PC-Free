@@ -1,0 +1,20 @@
+{
+  "name": "PC-Free Windows VM",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [8006, 3389],
+  "portsAttributes": {
+    "8006": {
+      "label": "PC-Free Windows Desktop",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    },
+    "3389": {
+      "label": "Windows Remote Desktop",
+      "visibility": "private"
+    }
+  },
+  "remoteUser": "vscode"
+}

@@ -16,6 +16,5 @@
       "visibility": "private"
     }
   },
-  "postCreateCommand": "bash scripts/check-host.sh",
   "remoteUser": "vscode"
 }

@@ -60,3 +60,12 @@ The defaults are 8 GB RAM and 4 CPU cores for Windows. If the Codespace machine 
 ## Important
 
 This setup does not bypass GitHub Codespaces usage limits. Keep the forwarded desktop private; do not change port 8006 or 3389 to public access. Use a valid Windows license and comply with Microsoft's licensing terms.
+
+
+## Automatic startup (recommended)
+
+The Codespaces devcontainer now runs `scripts/auto-start-windows.sh` automatically whenever the Codespace starts. It waits for Docker, checks for KVM/TUN support, creates a strong Windows password once, and starts the Windows container. No terminal commands are needed for normal startup.
+
+When the Codespace is ready, use the automatically forwarded private port **8006** to open the Windows desktop in your browser. The generated Windows username and password are saved in the ignored `.pc-free-credentials.txt` file in the Codespace workspace. Keep that file private.
+
+GitHub creates the forwarded desktop URL for the individual Codespace. It is not a permanent standalone URL, and the Codespace must be running for the desktop to be reachable.

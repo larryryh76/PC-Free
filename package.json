@@ -1,0 +1,7 @@
+{
+  "name": "pc-free-launcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secure launcher for the user's persistent PC-Free GitHub Codespace",
+  "engines": { "node": ">=20" }
+}

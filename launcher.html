@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b14">
+<title>PC-Free Launcher | Your Cloud PC</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:#080b14;color:#eef2ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#17254b 0,transparent 55%),#080b14;display:grid;place-items:center;padding:22px}main{width:min(100%,520px)}.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}.mark{width:44px;height:44px;border:1px solid #314779;border-radius:14px;display:grid;place-items:center;background:#101a31;color:#72a6ff;font-size:22px}.brand strong{font-size:17px;letter-spacing:.02em}.brand small{display:block;color:#8290ad;margin-top:3px}.panel{border:1px solid #202b43;background:linear-gradient(160deg,#111a2b,#0c1220);border-radius:24px;padding:26px;box-shadow:0 24px 80px #0008}.eyebrow{color:#82aaff;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.panel h1{font-size:clamp(28px,7vw,38px);line-height:1.1;margin:12px 0}.sub{color:#9ca9c2;line-height:1.6;margin:0 0 24px}.status{display:flex;align-items:center;gap:10px;border:1px solid #26334d;background:#0a1120;border-radius:14px;padding:14px;margin:20px 0;color:#aebbd2;font-size:14px}.dot{width:9px;height:9px;border-radius:50%;background:#74819a}.dot.good{background:#52d6ae;box-shadow:0 0 12px #52d6ae}.dot.wait{background:#f0b65d;box-shadow:0 0 12px #f0b65d}button,.link{width:100%;display:flex;justify-content:center;align-items:center;gap:9px;border:0;border-radius:13px;padding:15px 18px;font-size:15px;font-weight:750;text-decoration:none;cursor:pointer}.primary{background:linear-gradient(100deg,#3678f6,#6d65ff);color:white;box-shadow:0 8px 26px #365ff044}.secondary{background:#18243a;color:#dce7ff;border:1px solid #2b3b5a;margin-top:10px}.link{background:#102b2a;color:#75e5c6;border:1px solid #24544b;margin-top:10px;overflow-wrap:anywhere}.muted{color:#75839e;font-size:12px;line-height:1.6;margin-top:18px;text-align:center}.hidden{display:none!important}.foot{color:#53617b;font-size:11px;text-align:center;margin-top:18px}
+</style>
+</head>
+<body><main>
+<div class="brand"><div class="mark">▣</div><div><strong>PC-FREE</strong><small>Personal cloud desktop</small></div></div>
+<section class="panel"><div class="eyebrow">Your Windows workspace</div><h1>Your PC.<br>Ready when you are.</h1><p class="sub">Start your existing Windows Codespace and open its desktop from your phone or computer.</p>
+<div class="status"><span id="dot" class="dot"></span><span id="status">Not connected to GitHub</span></div>
+<button id="connect" class="primary" onclick="location.href='/api/auth/login'">Connect GitHub</button>
+<button id="start" class="primary hidden">Start my PC</button><a id="open" class="link hidden" target="_blank" rel="noopener">Open my Windows desktop ↗</a>
+<button id="refresh" class="secondary hidden">Refresh status</button><button id="logout" class="secondary hidden">Disconnect GitHub</button>
+<p class="muted">Access is limited to your PC-Free Codespace. Your GitHub session is encrypted and stored in a secure, HTTP-only cookie.</p></section>
+<div class="foot">PC-Free Launcher · Private access</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let poller=null;
+function state(t,k=""){$("status").textContent=t;$("dot").className="dot "+k}
+function connectedUI(y){$("connect").classList.toggle("hidden",y);$("start").classList.toggle("hidden",!y);$("refresh").classList.toggle("hidden",!y);$("logout").classList.toggle("hidden",!y)}
+async function refresh(){try{const r=await fetch("/api/status",{cache:"no-store"}),d=await r.json();if(r.status===401){connectedUI(false);state("Not connected to GitHub");return}connectedUI(true);if(d.error){state(d.error,"wait");return}if(d.ready){state("Windows desktop is ready","good");$("open").href=d.desktopUrl;$("open").classList.remove("hidden");$("start").textContent="PC is running";$("start").disabled=true}else{$("open").classList.add("hidden");$("start").disabled=false;$("start").textContent="Start my PC";state("Your PC is "+(d.state||"not running").toLowerCase(),"wait")}}catch{state("Couldn't reach the launcher. Refresh and try again.","wait")}}
+$("start").onclick=async()=>{$("start").disabled=true;$("start").textContent="Starting your PC…";state("Sending start request…","wait");try{const r=await fetch("/api/start",{method:"POST"}),d=await r.json();if(!r.ok)throw new Error(d.error||"Could not start PC");state("Windows is starting. This can take a few minutes.","wait");if(poller)clearInterval(poller);poller=setInterval(refresh,8000);await refresh()}catch(e){state(e.message,"wait");$("start").disabled=false;$("start").textContent="Try again"}};
+$("refresh").onclick=refresh;$("logout").onclick=async()=>{await fetch("/api/logout",{method:"POST"});if(poller)clearInterval(poller);$("open").classList.add("hidden");connectedUI(false);state("Disconnected from GitHub")};refresh();if(new URLSearchParams(location.search).has("connected")){history.replaceState({},"","/launcher.html");refresh()}
+</script></body></html>

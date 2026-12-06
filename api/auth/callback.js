@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
 
     saveSession(res, { token: tokenData.access_token, login: profile.login, createdAt: Date.now() });
     res.statusCode = 302;
-    res.setHeader("Location", "/?connected=1");
+    res.setHeader("Location", "/launcher.html?connected=1");
     res.end();
   } catch (e) {
     json(res, 400, { error: e.message || "GitHub authorization failed" });

@@ -4,17 +4,21 @@
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
-  "forwardPorts": [8006, 3389],
+  "forwardPorts": [
+    8006,
+    3389
+  ],
   "portsAttributes": {
+    "3389": {
+      "label": "Windows Remote Desktop",
+      "visibility": "private"
+    },
     "8006": {
       "label": "PC-Free Windows Desktop",
       "onAutoForward": "openBrowser",
       "visibility": "private"
-    },
-    "3389": {
-      "label": "Windows Remote Desktop",
-      "visibility": "private"
     }
   },
-  "remoteUser": "vscode"
+  "remoteUser": "vscode",
+  "postStartCommand": "bash scripts/auto-start-windows.sh"
 }

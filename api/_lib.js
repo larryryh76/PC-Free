@@ -106,11 +106,15 @@ async function github(path, token, options = {}) {
 }
 
 async function findCodespace(token) {
-  // Query the repository-specific endpoint so the lookup does not depend on
-  // repository metadata being included in the account-wide Codespaces list.
-  const result = await github("/repos/larryryh76/PC-Free/codespaces?per_page=100", token);
+  // Codespaces belong to the authenticated user. List that user's Codespaces
+  // and select the one created from this repository.
+  const result = await github("/user/codespaces?per_page=100", token);
   const spaces = result.codespaces || [];
-  return spaces.find(c => c.repository?.full_name?.toLowerCase() === REPO.toLowerCase()) || spaces[0] || null;
+  return spaces.find(c =>
+    c.repository?.full_name?.toLowerCase() === REPO.toLowerCase() ||
+    (c.repository?.name?.toLowerCase() === "pc-free" &&
+     c.repository?.owner?.login?.toLowerCase() === "larryryh76")
+  ) || null;
 }
 
 function publicStatus(codespace, portUrl) {

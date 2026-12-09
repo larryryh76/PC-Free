@@ -4,8 +4,8 @@ services:
     container_name: pc-free-windows
     environment:
       VERSION: "10"
-      RAM_SIZE: ${WINDOWS_RAM_SIZE:-8G}
-      CPU_CORES: ${WINDOWS_CPU_CORES:-4}
+      RAM_SIZE: ${WINDOWS_RAM_SIZE:-4G}
+      CPU_CORES: ${WINDOWS_CPU_CORES:-2}
       USERNAME: ${WINDOWS_USERNAME:-PCFree}
       PASSWORD: ${WINDOWS_PASSWORD:-}
     cap_add:

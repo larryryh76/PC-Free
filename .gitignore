@@ -1,3 +1,4 @@
 .env
 windows/
 .pc-free-credentials.txt
+.pc-free-startup.log

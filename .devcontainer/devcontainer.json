@@ -20,5 +20,5 @@
     }
   },
   "remoteUser": "vscode",
-  "postStartCommand": "bash scripts/auto-start-windows.sh"
+  "postStartCommand": "nohup bash scripts/auto-start-windows.sh > .pc-free-startup.log 2>&1 < /dev/null &"
 }
